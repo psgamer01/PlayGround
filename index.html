@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101619">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101619'/%3E%3Cpath d='M14 44 31 12l18 32M22 31h21' fill='none' stroke='%23d8f36a' stroke-width='5'/%3E%3C/svg%3E">
+  <title>NEON COAST — Open City</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Neon Coast open-world game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">N<span>✦</span></div><div><div class="eyebrow">OPEN CITY • EST. 1987</div><div class="brand-name">NEON <em>COAST</em></div></div></div>
+      <div class="district-tag"><span class="live-dot"></span><div><small>YOU ARE IN</small><strong id="districtName">SUNSET HARBOR</strong></div><span class="weather">☀ 24°</span></div>
+      <div class="top-stats"><div class="stat"><span>✦</span><strong id="cash">$2,450</strong><small>CASH</small></div><div class="stat"><span>◈</span><strong id="rep">012</strong><small>REP</small></div><button id="pauseBtn" class="icon-btn" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <aside class="left-rail">
+      <section class="mission-card glass">
+        <div class="card-head"><span class="section-label"><i></i> CURRENT JOB</span><button id="missionToggle" class="text-btn">MISSIONS ↗</button></div>
+        <div id="activeMission"><div class="empty-job"><span class="job-icon">✧</span><div><strong>Nothing on the books.</strong><p>Pick up a job and make your mark.</p></div></div><button id="browseJobs" class="primary-btn">FIND A JOB <span>→</span></button></div>
+        <div id="missionProgress" class="mission-progress hidden"><div class="mission-title-row"><span id="missionType" class="mission-type">DELIVERY</span><span id="missionTimer">02:00</span></div><h2 id="missionTitle">Job title</h2><p id="missionObjective">Head to the marker.</p><div class="progress-track"><i id="progressBar"></i></div></div>
+      </section>
+      <section class="map-card glass"><div class="card-head"><span class="section-label"><i></i> THE COAST</span><span class="tiny-muted">6 DISTRICTS</span></div><div class="district-grid" id="districts"></div></section>
+      <section class="crew-card glass"><div class="card-head"><span class="section-label"><i></i> YOUR CREW</span><span class="tiny-muted">SWITCH [TAB]</span></div><div class="crew-switch" id="crewSwitch"></div></section>
+      <div class="hint"><span class="keycap">F</span> <span id="hintText">Explore the city</span></div>
+    </aside>
+    <div class="right-rail"><div class="minimap glass"><canvas id="minimap" width="180" height="180"></canvas><div class="mini-label"><span class="live-dot"></span> COASTAL GPS <b>N</b></div></div><div class="wanted glass"><span class="wanted-stars">✦ ✧ ✧ ✧ ✧</span><small>HEAT LEVEL</small></div></div>
+    <footer class="bottom-bar"><div class="control-legend"><span><b>WASD</b> MOVE</span><span><b>SHIFT</b> SPRINT</span><span><b>F</b> INTERACT / RIDE</span><span><b>TAB</b> SWITCH CREW</span></div><div class="vehicle-dock"><span class="dock-label">GARAGE</span><button class="vehicle-btn active" data-vehicle="foot"><span>◉</span><small>ON FOOT</small></button><button class="vehicle-btn" data-vehicle="car"><span>▰</span><small>COUPE</small></button><button class="vehicle-btn" data-vehicle="bike"><span>⌁</span><small>BIKE</small></button><button class="vehicle-btn" data-vehicle="boat"><span>◒</span><small>BOAT</small></button></div><div class="speedo"><small>SPEED</small><strong id="speed">00</strong><span>KM/H</span></div></footer>
+    <div id="modal" class="modal hidden"><div class="modal-backdrop"></div><section class="modal-panel glass"><button id="closeModal" class="close-btn">×</button><div id="modalContent"></div></section></div>
+    <div id="toast" class="toast"></div>
+    <div class="touch-controls" aria-label="Touch controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button id="touchAction" class="touch-action">F<br><small>ACT</small></button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
